@@ -585,7 +585,7 @@ figcaption{margin-top:12px;font-size:12.5px;line-height:1.65;color:var(--gray)}
 .form__title{display:flex;align-items:baseline;gap:10px;margin-bottom:26px;font-size:21px;font-weight:700;color:var(--navy);letter-spacing:-.02em}
 .form__title i{font-family:var(--ff-en);font-style:italic;font-size:13px;font-weight:400;letter-spacing:.08em;color:var(--bronze)}
 .field{margin-bottom:18px}
-.field label,.field__label{display:block;margin-bottom:8px;font-size:13.5px;font-weight:600;color:var(--navy);letter-spacing:.01em}
+.field label{display:block;margin-bottom:8px;font-size:13.5px;font-weight:600;color:var(--navy);letter-spacing:.01em}
 .req{color:var(--bronze);margin-left:3px}
 .field input[type="text"],.field input[type="tel"],.field input[type="date"],.field select{
   width:100%;height:52px;padding:0 15px;border:1px solid var(--line);border-radius:2px;background:#fff;
@@ -601,19 +601,6 @@ figcaption{margin-top:12px;font-size:12.5px;line-height:1.65;color:var(--gray)}
 .err{display:none;margin-top:6px;font-size:12.5px;color:#C0392B;line-height:1.5}
 .has-err .err{display:block}
 .has-err input,.has-err select{border-color:#C0392B}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips--type{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
-.chip{position:relative;display:block}
-.chip input{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0}
-.chip span{
-  display:flex;align-items:center;justify-content:center;height:46px;padding:0 6px;
-  border:1px solid var(--line);border-radius:2px;background:#fff;
-  font-size:14px;font-weight:600;color:var(--gray);white-space:nowrap;
-  transition:background .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease);
-}
-.chip input:checked + span{background:var(--navy);border-color:var(--navy);color:#fff}
-.chip input:focus-visible + span{outline:2px solid var(--bronze);outline-offset:2px}
-.chip:hover span{border-color:var(--bronze-2)}
 .visit{margin-bottom:18px;padding:18px 18px 2px;border:1px solid var(--line-soft);border-radius:2px;background:#FAF8F4}
 .visit__cap{font-size:13.5px;font-weight:600;color:var(--navy)}
 .visit__desc{margin-top:3px;font-size:12.5px;line-height:1.55;color:var(--gray)}
@@ -640,7 +627,6 @@ figcaption{margin-top:12px;font-size:12.5px;line-height:1.65;color:var(--gray)}
 @media (max-width:640px){
   .form{padding:30px 22px 26px}
   .form__title{font-size:19px;margin-bottom:20px}
-  .chips--type{grid-template-columns:repeat(3,1fr)}
   .field-row{grid-template-columns:1fr;gap:0}
   .privacy dl{grid-template-columns:1fr;gap:2px}
   .privacy dt{margin-top:8px}
@@ -1501,18 +1487,6 @@ figcaption{margin-top:12px;font-size:12.5px;line-height:1.65;color:var(--gray)}
             <p class="err">연락처를 정확히 입력해 주세요.</p>
           </div>
 
-          <div class="field" id="f-type">
-            <span class="field__label">희망 평형<span class="req">*</span></span>
-            <div class="chips chips--type">
-              <label class="chip"><input type="radio" name="type" value="84㎡" /><span>84㎡</span></label>
-              <label class="chip"><input type="radio" name="type" value="103㎡" /><span>103㎡</span></label>
-              <label class="chip"><input type="radio" name="type" value="112㎡" /><span>112㎡</span></label>
-              <label class="chip"><input type="radio" name="type" value="128㎡" /><span>128㎡</span></label>
-              <label class="chip"><input type="radio" name="type" value="PENT 200~214㎡" /><span>PENT</span></label>
-            </div>
-            <p class="err">희망 평형을 선택해 주세요.</p>
-          </div>
-
           <div class="visit" id="f-visit">
             <p class="visit__cap">방문예정<span class="req">*</span></p>
             <p class="visit__desc">방문을 원하시는 날짜와 시간을 선택해 주세요. (운영 10:00~18:00)</p>
@@ -1527,13 +1501,21 @@ figcaption{margin-top:12px;font-size:12.5px;line-height:1.65;color:var(--gray)}
                 <select id="visitTime" name="visitTime">
                   <option value="" selected>시간 선택</option>
                   <option value="10:00">10:00</option>
+                  <option value="10:30">10:30</option>
                   <option value="11:00">11:00</option>
+                  <option value="11:30">11:30</option>
                   <option value="12:00">12:00</option>
+                  <option value="12:30">12:30</option>
                   <option value="13:00">13:00</option>
+                  <option value="13:30">13:30</option>
                   <option value="14:00">14:00</option>
+                  <option value="14:30">14:30</option>
                   <option value="15:00">15:00</option>
+                  <option value="15:30">15:30</option>
                   <option value="16:00">16:00</option>
+                  <option value="16:30">16:30</option>
                   <option value="17:00">17:00</option>
+                  <option value="17:30">17:30</option>
                   <option value="18:00">18:00</option>
                   <option value="시간 추후 협의">시간 추후 협의</option>
                 </select>
@@ -1554,7 +1536,7 @@ figcaption{margin-top:12px;font-size:12.5px;line-height:1.65;color:var(--gray)}
           <div class="privacy" id="privacyBox">
             <dl>
               <dt>수집·이용 목적</dt><dd>분양 상담 및 방문예약 안내</dd>
-              <dt>수집 항목</dt><dd>성함, 연락처, 희망 평형, 방문일·방문시간</dd>
+              <dt>수집 항목</dt><dd>성함, 연락처, 방문일·방문시간</dd>
               <dt>보유·이용 기간</dt><dd>상담 완료 후 6개월</dd>
               <dt>동의 거부 권리</dt><dd>동의를 거부할 수 있으며, 이 경우 상담이 제한됩니다.</dd>
               <dt>운영 주체</dt><dd>챔피언스시티 분양영업팀</dd>
@@ -1617,7 +1599,7 @@ figcaption{margin-top:12px;font-size:12.5px;line-height:1.65;color:var(--gray)}
       <h4>개인정보 수집·이용 안내</h4>
       <dl>
         <dt>수집·이용 목적</dt><dd>분양 상담 및 방문예약 안내</dd>
-        <dt>수집 항목</dt><dd>성함, 연락처, 희망 평형, 방문일·방문시간</dd>
+        <dt>수집 항목</dt><dd>성함, 연락처, 방문일·방문시간</dd>
         <dt>보유·이용 기간</dt><dd>상담 완료 후 6개월</dd>
         <dt>동의 거부 권리</dt><dd>동의를 거부할 수 있으며, 이 경우 상담이 제한됩니다.</dd>
         <dt>운영 주체</dt><dd>챔피언스시티 분양영업팀</dd>
@@ -1660,7 +1642,6 @@ figcaption{margin-top:12px;font-size:12.5px;line-height:1.65;color:var(--gray)}
     <div class="modal__summary" id="modalSummary">
       <div><b>성함</b><span id="m-name">—</span></div>
       <div><b>연락처</b><span id="m-phone">—</span></div>
-      <div><b>희망 평형</b><span id="m-type">—</span></div>
       <div><b>방문일</b><span id="m-visit-date">—</span></div>
       <div><b>방문시간</b><span id="m-visit-time">—</span></div>
       <div><b>접수일시</b><span id="m-time">—</span></div>
@@ -2109,7 +2090,6 @@ figcaption{margin-top:12px;font-size:12.5px;line-height:1.65;color:var(--gray)}
   var form = document.getElementById("inqForm");
   var fName = document.getElementById("f-name");
   var fPhone = document.getElementById("f-phone");
-  var fType = document.getElementById("f-type");
   var fAgree = document.getElementById("f-agree");
   var nameEl = document.getElementById("name");
   var agreeEl = document.getElementById("agree");
@@ -2126,9 +2106,6 @@ figcaption{margin-top:12px;font-size:12.5px;line-height:1.65;color:var(--gray)}
 
   nameEl.addEventListener("input", function () { fName.classList.remove("has-err"); });
   phone.addEventListener("input", function () { fPhone.classList.remove("has-err"); });
-  form.querySelectorAll('input[name="type"]').forEach(function (r) {
-    r.addEventListener("change", function () { fType.classList.remove("has-err"); });
-  });
   agreeEl.addEventListener("change", function () { fAgree.classList.remove("has-err"); });
 
   var modal = document.getElementById("modal");
@@ -2148,7 +2125,6 @@ figcaption{margin-top:12px;font-size:12.5px;line-height:1.65;color:var(--gray)}
     modalSummary.style.display = opts.summary === false ? "none" : "";
     document.getElementById("m-name").textContent = data.name || "—";
     document.getElementById("m-phone").textContent = data.phone || "—";
-    document.getElementById("m-type").textContent = data.type || "—";
     document.getElementById("m-visit-date").textContent = data.visitDate || "—";
     document.getElementById("m-visit-time").textContent = data.visitTime || "—";
     document.getElementById("m-time").textContent = data.time || "—";
@@ -2233,7 +2209,7 @@ figcaption{margin-top:12px;font-size:12.5px;line-height:1.65;color:var(--gray)}
   }
 
   function clearErrors() {
-    [fName, fPhone, fType, fAgree, fVDate, fVTime].forEach(function (f) { f.classList.remove("has-err"); });
+    [fName, fPhone, fAgree, fVDate, fVTime].forEach(function (f) { f.classList.remove("has-err"); });
   }
 
   function showSent(entered) {
@@ -2312,7 +2288,6 @@ figcaption{margin-top:12px;font-size:12.5px;line-height:1.65;color:var(--gray)}
     var ok = true;
     var name = nameEl.value.trim();
     var digits = phone.value.replace(/[^0-9]/g, "");
-    var type = form.querySelector('input[name="type"]:checked');
     var dateVal = visitDate.value;
     var timeVal = visitTime.value;
 
@@ -2322,7 +2297,6 @@ figcaption{margin-top:12px;font-size:12.5px;line-height:1.65;color:var(--gray)}
     if (!(digits.length === 10 || digits.length === 11) || !/^0/.test(digits)) {
       fPhone.classList.add("has-err"); ok = false;
     }
-    if (!type) { fType.classList.add("has-err"); ok = false; }
     if (!dateVal) {
       vDateErr.textContent = "방문일을 선택해 주세요.";
       fVDate.classList.add("has-err"); ok = false;
@@ -2351,7 +2325,7 @@ figcaption{margin-top:12px;font-size:12.5px;line-height:1.65;color:var(--gray)}
 
     var time = nowKST();
     var entered = {
-      name: name, phone: phone.value, type: type.value,
+      name: name, phone: phone.value,
       visitDate: formatVisitDate(dateVal), visitTime: timeVal, time: time
     };
 
@@ -2363,7 +2337,6 @@ figcaption{margin-top:12px;font-size:12.5px;line-height:1.65;color:var(--gray)}
     sendInquiry({
       "성함": name,
       "연락처": phone.value,
-      "희망평형": type.value,
       "방문일": formatVisitDate(dateVal),
       "방문시간": timeVal,
       "접수일시": time,
