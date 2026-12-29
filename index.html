@@ -10,6 +10,8 @@
 <meta property="og:image" content="./images/hero-skyline.jpg" />
 <meta property="og:type" content="website" />
 <title>챔피언스시티 1차｜분양 안내</title>
+<link rel="icon" type="image/png" href="./images/favicon.png" />
+<link rel="apple-touch-icon" href="./images/favicon.png" />
 
 <style>
 /* =========================================================
@@ -146,13 +148,14 @@ section[id]{scroll-margin-top:var(--header-h)}
 }
 .header.is-solid{background:rgba(252,250,246,.96);box-shadow:0 1px 0 var(--line-soft);backdrop-filter:blur(10px)}
 .header__in{display:flex;align-items:center;justify-content:space-between;gap:20px;width:var(--w);margin-inline:auto}
-.logo{display:flex;align-items:center;gap:10px;color:#fff;transition:color .45s var(--ease);min-width:0;white-space:nowrap}
-.header.is-solid .logo{color:var(--navy)}
-.logo__mark{width:26px;height:26px;flex:none}
-.logo__brand{font-size:19px;font-weight:800;letter-spacing:-.02em}
-.logo__bar{width:1px;height:14px;background:currentColor;opacity:.35}
-.logo__sub{font-size:12px;letter-spacing:.01em;opacity:.85}
-.logo__sub b{font-weight:600}
+.logo{position:relative;display:block;flex:none;width:156px;min-width:0;line-height:0}
+.logo__img{display:block;width:100%;height:auto;transition:opacity .45s var(--ease)}
+.logo__wh{position:absolute;left:0;top:0;width:100%;height:auto;opacity:1}
+.logo__co{opacity:0}
+.header.is-solid .logo__co{opacity:1}
+.header.is-solid .logo__wh{opacity:0}
+body.menu-open .header .logo__co{opacity:0}
+body.menu-open .header .logo__wh{opacity:1}
 .nav{display:flex;align-items:center;gap:2px}
 .nav a{
   position:relative;padding:10px 13px;font-size:14.5px;font-weight:500;letter-spacing:.01em;
@@ -636,7 +639,8 @@ figcaption{margin-top:12px;font-size:12.5px;line-height:1.65;color:var(--gray)}
 /* ---------- 18. Footer ---------- */
 .footer{background:#090E14;color:rgba(255,255,255,.7);padding:74px 0 44px;font-size:13.5px}
 .footer__top{display:flex;justify-content:space-between;align-items:flex-start;gap:40px;flex-wrap:wrap;padding-bottom:34px;border-bottom:1px solid rgba(255,255,255,.1)}
-.footer .logo{color:#fff}
+.footer .logo__co{opacity:0}
+.footer .logo__wh{opacity:1}
 .footer__info{margin-top:20px;line-height:1.95;font-size:13px;color:rgba(255,255,255,.55)}
 .footer__info strong{display:inline-block;min-width:66px;color:rgba(255,255,255,.85);font-weight:600}
 .footer__tel{text-align:right}
@@ -728,15 +732,23 @@ figcaption{margin-top:12px;font-size:12.5px;line-height:1.65;color:var(--gray)}
 .lightbox__close:hover{background:rgba(255,255,255,.12)}
 
 /* ---------- 21. Header responsive ---------- */
+@media (max-width:1400px){
+  .logo{width:140px}
+}
 @media (max-width:1100px){
   .nav{display:none}
   .burger{display:block}
   .header__tel{height:38px;padding:0 14px;font-size:14.5px}
-  .logo__sub,.logo__bar{display:none}
+}
+@media (max-width:1024px){
+  .logo{width:125px}
+}
+@media (max-width:640px){
+  .logo{width:96px}
+  .footer .logo{width:110px}
 }
 @media (max-width:420px){
   .header__tel{display:none}
-  .logo__brand{font-size:18px}
 }
 </style>
 <noscript><style>.reveal{opacity:1!important;transform:none!important}.drawer{display:none}</style></noscript>
@@ -747,10 +759,8 @@ figcaption{margin-top:12px;font-size:12.5px;line-height:1.65;color:var(--gray)}
 <header class="header" id="header">
   <div class="header__in">
     <a href="#top" class="logo" aria-label="올 뉴 챔피언스시티 1차">
-      <svg class="logo__mark" viewBox="0 0 36 36" aria-hidden="true"><path d="M4.5 29.5 18 5.5l13.5 24h-7.2L18 18.2 11.7 29.5Z" fill="currentColor"/></svg>
-      <span class="logo__brand">챔피언스시티</span>
-      <span class="logo__bar" aria-hidden="true"></span>
-      <span class="logo__sub"><b>올 뉴 챔피언스시티 1차</b></span>
+      <img class="logo__img logo__co" src="./images/logo-co.svg" alt="" width="622" height="162" />
+      <img class="logo__img logo__wh" src="./images/logo-wh.svg" alt="" width="622" height="162" />
     </a>
 
     <nav class="nav" aria-label="주요 메뉴">
@@ -1572,10 +1582,8 @@ figcaption{margin-top:12px;font-size:12.5px;line-height:1.65;color:var(--gray)}
     <div class="footer__top">
       <div>
         <a href="#top" class="logo" aria-label="맨 위로">
-          <svg class="logo__mark" viewBox="0 0 36 36" aria-hidden="true"><path d="M4.5 29.5 18 5.5l13.5 24h-7.2L18 18.2 11.7 29.5Z" fill="currentColor"/></svg>
-          <span class="logo__brand">챔피언스시티</span>
-          <span class="logo__bar" aria-hidden="true"></span>
-          <span class="logo__sub"><b>올 뉴 챔피언스시티 1차</b></span>
+          <img class="logo__img logo__co" src="./images/logo-co.svg" alt="" width="622" height="162" />
+          <img class="logo__img logo__wh" src="./images/logo-wh.svg" alt="" width="622" height="162" />
         </a>
         <p class="footer__info">
           <strong>사업명</strong> 챔피언스시티 1차 (올 뉴 챔피언스시티)<br />
