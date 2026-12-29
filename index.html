@@ -1472,7 +1472,7 @@ figcaption{margin-top:12px;font-size:12.5px;line-height:1.65;color:var(--gray)}
           <p class="contact__note">※ 예약하신 내용은 담당자 이메일로 전달되며, 상담 목적으로만 사용됩니다.</p>
         </div>
 
-        <form class="form reveal" data-delay="1" id="inqForm" novalidate>
+        <form class="form reveal" data-delay="1" id="inqForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
           <p class="form__title">방문예약 <i>Reservation</i></p>
 
           <div class="field" id="f-name">
@@ -1554,6 +1554,12 @@ figcaption{margin-top:12px;font-size:12.5px;line-height:1.65;color:var(--gray)}
             <label for="hp-website">회사 홈페이지</label>
             <input type="text" id="hp-website" name="_honey" tabindex="-1" autocomplete="off" value="" />
           </div>
+
+          <!-- Web3Forms: JS 미동작 시 기본 전송용 + 봇 체크 -->
+          <input type="hidden" name="access_key" value="a438bfff-199b-4990-8463-a79bc63ae619" />
+          <input type="hidden" name="subject" value="[챔피언스시티] 신규 방문예약" />
+          <input type="hidden" name="from_name" value="챔피언스시티1차" />
+          <input type="checkbox" id="botcheck" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" />
         </form>
       </div>
     </div>
@@ -2154,8 +2160,11 @@ figcaption{margin-top:12px;font-size:12.5px;line-height:1.65;color:var(--gray)}
     closeMenu();
   });
 
-  /* ---------- submit → Formsubmit.co ---------- */
-  var ENDPOINT = "https://formsubmit.co/ajax/hyelsunga@naver.com";
+  /* ---------- submit → Web3Forms ---------- */
+  var ENDPOINT = "https://api.web3forms.com/submit";
+  var ACCESS_KEY = "a438bfff-199b-4990-8463-a79bc63ae619";
+  var SUBJECT = "[챔피언스시티] 신규 방문예약";
+  var FROM_NAME = "챔피언스시티1차";
   var submitBtn = form.querySelector(".form__submit");
   var submitLabel = submitBtn.querySelector(".form__submit-label");
   var honeyEl = document.getElementById("hp-website");
@@ -2256,7 +2265,7 @@ figcaption{margin-top:12px;font-size:12.5px;line-height:1.65;color:var(--gray)}
   function sendInquiry(payload, entered) {
     setBusy(true);
     var ctrl = ("AbortController" in window) ? new AbortController() : null;
-    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 15000) : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 25000) : null;
 
     fetch(ENDPOINT, {
       method: "POST",
@@ -2265,18 +2274,28 @@ figcaption{margin-top:12px;font-size:12.5px;line-height:1.65;color:var(--gray)}
       signal: ctrl ? ctrl.signal : undefined
     }).then(function (res) {
       return res.json().catch(function () { return {}; }).then(function (data) {
-        if (!res.ok || String(data && data.success) === "false") {
-          throw new Error("formsubmit_" + res.status);
+        var msg = (data && (data.message || (data.body && data.body.message))) || "";
+        if (!res.ok || !data || data.success !== true) {
+          if (window.console && console.error) {
+            console.error("[Web3Forms] " + res.status + " " + (msg || "unknown error"), data);
+          }
+          throw new Error("web3forms_" + res.status + (msg ? " " + msg : ""));
         }
         return data;
       });
-    }).then(function () {
+    }).then(function (data) {
       if (timer) clearTimeout(timer);
       setBusy(false);
+      if (window.console && console.info) {
+        console.info("[Web3Forms] success:", data.message || (data.body && data.body.message) || "ok");
+      }
       showSent(entered);
     }).catch(function (err) {
       if (timer) clearTimeout(timer);
       setBusy(false);
+      if (window.console && console.error && !(err && err.name === "AbortError")) {
+        console.error("[Web3Forms] submit failed: " + (err && err.message ? err.message : err));
+      }
       showError(err && err.name === "AbortError" ? "timeout" : "network", entered);
     });
   }
@@ -2335,14 +2354,15 @@ figcaption{margin-top:12px;font-size:12.5px;line-height:1.65;color:var(--gray)}
     }
 
     sendInquiry({
+      "access_key": ACCESS_KEY,
+      "subject": SUBJECT,
+      "from_name": FROM_NAME,
+      "botcheck": "",
       "성함": name,
       "연락처": phone.value,
       "방문일": formatVisitDate(dateVal),
       "방문시간": timeVal,
-      "접수일시": time,
-      "_subject": "[챔피언스시티] 신규 방문예약",
-      "_template": "table",
-      "_captcha": "false"
+      "접수일시": time
     }, entered);
   });
 

@@ -39,7 +39,7 @@ python3 -m http.server 8080
 | 7 | 단지배치 | 단지배치도(확대) + 핵심 지표 4 + 단지 설계 특화 8 + 동호배치표 2장(확대) |
 | 8 | 커뮤니티 | CHAM'S CLUB(B1F)·SKY 139(44F) 평면도(확대) + 수영장 사진 + 시설 목록 + 스마트 리빙(홈닉·AI 로봇 등) |
 | 9 | 타입안내 | 84·103·112·128·PENT 탭 + 세부 타입 24종 칩(총 24개 평면도) · 면적표 · 선택 타입 층별 공급금액 박스(계약금 500만원) · 분양가 한눈에 보기 표(16개 주택형) |
-| 10 | 방문예약 | Formsubmit.co 연동 폼 (성함·연락처, 방문일·방문시간 30분 단위, 개인정보 동의 · 희망평형 필드 없음) · 계약금 500만원 안내 |
+| 10 | 방문예약 | Web3Forms 연동 폼 (성함·연락처, 방문일·방문시간 30분 단위, 개인정보 동의 · 희망평형 필드 없음) · 계약금 500만원 안내 |
 | 11 | 푸터 | 사업 정보, 운영 주체, 면책 문구, 개인정보 수집·이용 안내 |
 | — | 고정 요소 | PC 우측 플로팅(방문예약·TOP), 모바일 하단 고정 CTA(전화상담·방문예약) |
 
@@ -129,9 +129,11 @@ python3 -m http.server 8080
 
 ## 5. 방문예약 폼
 
-- 엔드포인트: `https://formsubmit.co/ajax/hyelsunga@naver.com` (AJAX, JSON)
-- 전송 항목: `성함`, `연락처`, `방문일`, `방문시간`, `접수일시`, `_subject`, `_template=table`, `_captcha=false`
-- `_subject`: `[챔피언스시티] 신규 방문예약`
+- 엔드포인트: `https://api.web3forms.com/submit` (AJAX, JSON · access_key `a438bfff-199b-4990-8463-a79bc63ae619`)
+- 전송 항목: `access_key`, `subject`, `from_name`, `botcheck`, `성함`, `연락처`, `방문일`, `방문시간`, `접수일시`
+- `subject`: `[챔피언스시티] 신규 방문예약` · `from_name`: `챔피언스시티1차`
+- 타임아웃 25초, 성공 판정은 응답 JSON의 `success === true` (실패 시 `message`를 콘솔에 기록)
+- `<form action="https://api.web3forms.com/submit" method="POST">` + hidden `access_key`·`subject`·`from_name`·`botcheck`(display:none) 필드로 JS 미동작 시에도 전송 가능
 - 희망평형 필드 없음 (2026-12-28 요청으로 폼·모달·개인정보 수집 항목·payload에서 제거 — 위쪽 타입안내 평면도·분양가표는 유지)
 - 방문일: `<input type="date">`, `min`을 오늘(KST)로 동적 설정 (과거 날짜 선택·전송 불가)
 - 방문시간: `<select>` — `10:00`~`18:00` 30분 간격 17개(`10:00`, `10:30` … `17:30`, `18:00`) + `시간 추후 협의`
